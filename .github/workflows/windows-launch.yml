@@ -12,6 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
+        id: setup-python
         with:
           python-version: '3.11'
           architecture: x64
@@ -25,13 +26,18 @@ jobs:
           }
       - name: Check Python selection and missing assets on a clean checkout
         shell: pwsh
+        env:
+          SETUP_PYTHON_PATH: ${{ steps.setup-python.outputs.python-path }}
         run: |
           foreach ($launcher in @('Start_RAG.cmd', 'Start_Demo.cmd', 'Start_Ollama.cmd')) {
             & ".\$launcher" --check-python
             if ($LASTEXITCODE -ne 0) { throw "$launcher could not select Python." }
           }
 
-          $env:LOCALGUARDRAIL_PYTHON = (Get-Command python.exe -CommandType Application).Source
+          if ([string]::IsNullOrWhiteSpace($env:SETUP_PYTHON_PATH)) {
+            throw 'setup-python did not report the installed interpreter path.'
+          }
+          $env:LOCALGUARDRAIL_PYTHON = $env:SETUP_PYTHON_PATH
           .\Start_RAG.cmd --check-python
           if ($LASTEXITCODE -ne 0) { throw 'The explicit interpreter did not work.' }
 
