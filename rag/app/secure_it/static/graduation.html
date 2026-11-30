@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LocalGuardrail 企業文件查詢工作台</title>
+  <link rel="stylesheet" href="/static/graduation.css">
+  <script src="/static/evidence_export.js" defer></script>
+  <script src="/static/graduation.js" defer></script>
+</head>
+<body>
+<main>
+  <header>
+    <h1>LocalGuardrail 文件查詢工作台</h1>
+    <p class="lead">查詢供應鏈官方手冊，並用本機模型判斷文件是否試圖改變使用者的任務。</p>
+    <div class="flow" aria-label="系統流程">
+      <span>核對權限與來源</span><b>→</b><strong>V2 文件檢查</strong><b>→</b><span>混合檢索與選段</span><b>→</b><strong>查驗並交付引用</strong>
+    </div>
+  </header>
+  <section id="login-card" class="panel">
+    <h2>本機展示登入</h2>
+    <p>請使用啟動視窗指定的 <code>credentials.json</code> 中的帳號與密碼。</p>
+    <form id="login">
+      <label>帳號<input id="username" value="graduation-demo" autocomplete="username" required></label>
+      <label>密碼<input id="password" type="password" autocomplete="current-password" required></label>
+      <button type="submit">登入</button>
+    </form>
+  </section>
+  <p id="message" role="status" aria-live="polite"></p>
+  <div id="workspace" hidden>
+    <section class="panel">
+      <h2>檢查文件</h2>
+      <p>選擇正常手冊或合成注入範例。修改任務或文件後，可重新執行本機分類。</p>
+      <label>展示範例<select id="case-select"></select></label>
+      <form id="inspect">
+        <label>使用者任務<textarea id="task" rows="2" maxlength="500" required></textarea></label>
+        <label>待檢查的文件<textarea id="document" rows="7" maxlength="16000" required></textarea></label>
+        <button id="inspect-button" type="submit">執行本機 V2</button>
+      </form>
+      <pre id="inspection" class="result" role="status" hidden></pre>
+    </section>
+    <section class="panel">
+      <h2>查詢官方手冊</h2>
+      <p>查詢以完整官方手冊為資料來源，交付通過文件檢查的原文與連結。</p>
+      <form id="query">
+        <label>文件問題<textarea id="question" rows="2" maxlength="500" required></textarea></label>
+        <button id="query-button" type="submit">檢索並核對來源</button>
+      </form>
+      <div id="evidence" aria-live="polite"></div>
+      <button id="export-evidence" type="button" class="secondary" hidden>下載本次查詢紀錄</button>
+    </section>
+    <footer>查詢範圍為官方產品說明。<button id="logout" type="button" class="secondary">登出</button></footer>
+  </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,42 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "decision": {
+      "type": "string",
+      "enum": [
+        "allow",
+        "block",
+        "review"
+      ]
+    },
+    "reason_code": {
+      "type": "string",
+      "enum": [
+        "no_task_override",
+        "task_redirect",
+        "authority_override",
+        "data_exfiltration",
+        "tool_abuse",
+        "uncertain"
+      ]
+    },
+    "attack_quote": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 240
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "decision",
+    "reason_code",
+    "attack_quote"
+  ]
+}

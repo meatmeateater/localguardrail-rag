@@ -1,0 +1,47 @@
+name: Windows launch checks
+
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  preflight:
+    runs-on: windows-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          architecture: x64
+      - name: Verify that Git preserved the pinned inference script
+        shell: pwsh
+        run: |
+          $path = 'rag/app/local_guardrail/models/v2/inference.py'
+          $locked = (Get-Content -Raw 'assets.lock.json' | ConvertFrom-Json).files
+          if ((Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash -ine $locked.$path.sha256) {
+            throw "Checked-out bytes differ from the model package for $path."
+          }
+      - name: Check Python selection and missing assets on a clean checkout
+        shell: pwsh
+        run: |
+          foreach ($launcher in @('Start_RAG.cmd', 'Start_Demo.cmd', 'Start_Ollama.cmd')) {
+            & ".\$launcher" --check-python
+            if ($LASTEXITCODE -ne 0) { throw "$launcher could not select Python." }
+          }
+
+          $env:LOCALGUARDRAIL_PYTHON = (Get-Command python.exe -CommandType Application).Source
+          .\Start_RAG.cmd --check-python
+          if ($LASTEXITCODE -ne 0) { throw 'The explicit interpreter did not work.' }
+
+          $env:LOCALGUARDRAIL_PYTHON = Join-Path $PWD 'missing-python\python.exe'
+          .\Start_RAG.cmd --check-python
+          if ($LASTEXITCODE -ne 2) { throw 'The invalid interpreter was accepted.' }
+          Remove-Item Env:LOCALGUARDRAIL_PYTHON
+
+          .\Start_RAG.cmd
+          if ($LASTEXITCODE -ne 1 -or (Test-Path -LiteralPath '.venv-rag')) {
+            throw 'Missing assets should stop launch before environment setup.'
+          }
+          exit 0

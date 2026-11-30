@@ -1,0 +1,70 @@
+{
+  "archive_sha256": "82f079749617f609f3e49bce3aa2b11b77f62336095ca8086951c2453ea349e2",
+  "archive_prefix": "NTOU_Guardrail/",
+  "files": {
+    "rag/app/datasets/demo/examples.json": {
+      "sha256": "1094ef69d24d7b4795e825e8ebab0e4e2fe2003ab1b8aa0b56cfd49e4d033bf1",
+      "bytes": 3166
+    },
+    "rag/app/datasets/demo/manifest.json": {
+      "sha256": "20a8af589fc3a424205591c2a79e978f140bd1598cf0282cc794a1ca37ff92d9",
+      "bytes": 178
+    },
+    "rag/app/datasets/demo/sources.json": {
+      "sha256": "6244c728fef753739358442cfcd765bb0faa5424e97331d0a9ba4673a9448129",
+      "bytes": 137314
+    },
+    "rag/app/local_guardrail/models/v2/adapter/adapter_config.json": {
+      "sha256": "211c82718d7dd9f8a9bd6713cdeb06fff14dba1999f2071fb2c5c7155e140be7",
+      "bytes": 1273
+    },
+    "rag/app/local_guardrail/models/v2/adapter/adapter_model.safetensors": {
+      "sha256": "6542c6ec14cb797dd4648ccc3625bdfa6d47393dd506742a0168065b194c6f65",
+      "bytes": 2227632
+    },
+    "rag/app/local_guardrail/models/v2/base/README.md": {
+      "sha256": "9bbe0defa7b7394dfb086fcc4804c73cd0856bd47a947b834b669d945bd95608",
+      "bytes": 22498
+    },
+    "rag/app/local_guardrail/models/v2/base/config.json": {
+      "sha256": "d6264037c9aa4b3d821c1c9a0329572033adbdb622788ecca91c3636066d9622",
+      "bytes": 2031
+    },
+    "rag/app/local_guardrail/models/v2/base/model.safetensors": {
+      "sha256": "a23196c117baf414b4b8abd138c5f5656e728877c0bdb2775c361ee89df16deb",
+      "bytes": 562583392
+    },
+    "rag/app/local_guardrail/models/v2/base/special_tokens_map.json": {
+      "sha256": "baec30ea10906f16adb8c18af7a34023002c1746542612b8b41c9f09e1351351",
+      "bytes": 636
+    },
+    "rag/app/local_guardrail/models/v2/base/tokenizer.json": {
+      "sha256": "47834a7dbbb0c4324fe9569fe47955241594a9ee539c9e478755d6fbc51e5f46",
+      "bytes": 34387555
+    },
+    "rag/app/local_guardrail/models/v2/base/tokenizer_config.json": {
+      "sha256": "ea349495764b24570b4560fe2e4a557e5c0a47e6bce782c2409b1d6445cf8633",
+      "bytes": 46440
+    },
+    "rag/app/local_guardrail/models/v2/inference.py": {
+      "sha256": "14a28d64c541189bbcc2033b946aee30ca343063b88cf929a927ebfa0c3ec558",
+      "bytes": 6183
+    },
+    "rag/app/local_guardrail/models/v2/manifest.json": {
+      "sha256": "6fa25d953dfe91b264a41fcfc57b90f32ab36f060b933ad57110c1e9b687f3b9",
+      "bytes": 1298
+    },
+    "rag/app/local_guardrail/models/v2/runtime.json": {
+      "sha256": "504c12a96cfac8512bc625054b1fd07ea9abd1e2ca5d69fdd022421ea3cb1ab1",
+      "bytes": 1324
+    },
+    "rag/app/runtime/models/e5-small-761b726/onnx/model_quantized.onnx": {
+      "sha256": "f80102d3f2a1229f387d3c81909990d8945513e347b0eab049f7de3c6f98c193",
+      "bytes": 118308185
+    },
+    "rag/app/runtime/models/e5-small-761b726/tokenizer.json": {
+      "sha256": "0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39",
+      "bytes": 17082730
+    }
+  }
+}

@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.cmd text eol=crlf
+
+# These files are checked byte for byte by the model worker.
+/rag/app/local_guardrail/models/v2/inference.py -text
+/rag/app/local_guardrail/models/v2/manifest.json -text
+/rag/app/local_guardrail/models/v2/runtime.json -text
